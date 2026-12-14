@@ -5,6 +5,7 @@
 | 文件 | 说明 |
 |---|---|
 | `baseline_YK-L1_11464a8.trx` | 基线固件：官方 `yk_l1_full.config` 原样编译，不含任何自定义代码，用于阶段 2 验证刷机链路 |
+| `custom_YK-L1_79de2ac.trx` | 自定义 v1（候选版）：含内核模块 `hello_mod` 与应用 `hello_app`，开机自启；对应阶段 4 上板测试 |
 
 ## 规则
 
