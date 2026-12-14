@@ -64,5 +64,6 @@ fi
 
 echo ">>> 上游 commit：$ACTUAL"
 echo ">>> 工作区相对上游的改动："
-git -C "$SRC" status --short | sed 's/^/    /' | head -n 40
+# awk 读完整个输入再截断，避免 head 提前关闭管道触发 SIGPIPE（pipefail 下会让脚本以 141 退出）
+git -C "$SRC" status --short | awk 'NR<=40 {print "    " $0} END {if (NR>40) print "    ...（共 " NR " 项，其余省略）"}'
 echo ">>> setup 完成，可执行 ./build.sh toolchain 或 ./build.sh firmware"
