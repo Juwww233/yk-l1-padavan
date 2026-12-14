@@ -36,8 +36,8 @@ GitHub clone/push 慢时走代理（按本机代理端口修改）：
 
 1. `git pull`，确认与对方同步。
 2. 改代码：新文件放 `overlay/`，改上游文件用 `patches/`，开关放 `config/additions.config`。
-3. 重编固件：`./build.sh firmware`（约 20 分钟）。
-4. 产物：`out/custom_YK-L1_<commit>.trx`，日志 `out/build-<commit>.log`。
+3. 重编固件：`./build.sh firmware`（约 20 分钟）；打不含自定义代码的基线固件用 `NAME=baseline ./build.sh firmware`。
+4. 产物：`out/custom_YK-L1_<commit>.trx`（或 `baseline_...`），日志 `out/build-<commit>.log`。
 5. **先 `git push`，再把固件发给对方**，这样对方拿到的 trx 一定能在仓库里找到对应源码。
 
 只改了 `overlay/`、`patches/`、`config/` 时不需要重编工具链；`./build.sh toolchain` 只在首次或工具链损坏时需要。

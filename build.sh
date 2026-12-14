@@ -4,7 +4,7 @@
 #   ./build.sh setup        只拉源码并叠加 overlay / 补丁 / 配置
 #   ./build.sh toolchain    只编工具链（已存在则跳过）
 #   ./build.sh firmware     setup 后只重编固件（约 20 分钟）
-# 可用环境变量：IMAGE（镜像名）VOLUME（卷名）BASE_IMAGE（基础镜像，默认 ubuntu:18.04）
+# 可用环境变量：IMAGE（镜像名）VOLUME（卷名）BASE_IMAGE（基础镜像，默认 ubuntu:18.04）NAME（产物前缀，默认 custom；基线用 baseline）
 set -euo pipefail
 cd "$(dirname "$0")"
 
@@ -12,6 +12,7 @@ IMAGE="${IMAGE:-padavan-build:18.04}"
 VOLUME="${VOLUME:-padavan-src}"
 BASE_IMAGE="${BASE_IMAGE:-ubuntu:18.04}"
 STAGE="${1:-all}"
+PREFIX="${NAME:-custom}"          # 产物前缀：基线用 NAME=baseline
 
 in_container() {
   docker run --rm -v "$VOLUME:/work" -v "$PWD":/repo:ro "$IMAGE" "$@"
@@ -65,10 +66,10 @@ do_firmware() {
   docker run --rm -v "$VOLUME:/work" "$IMAGE" tar -C /work/padavan-ng/trunk/images -cf - . | tar -C "out/.tmp-$sha" -xf -
   local trx
   trx="$(ls "out/.tmp-$sha"/*.trx | head -n 1)"
-  mv "$trx" "out/custom_YK-L1_${sha}.trx"
+  mv "$trx" "out/${PREFIX}_YK-L1_${sha}.trx"
   rm -rf "out/.tmp-$sha"
-  echo ">>> 产物：out/custom_YK-L1_${sha}.trx"
-  ls -lh "out/custom_YK-L1_${sha}.trx"
+  echo ">>> 产物：out/${PREFIX}_YK-L1_${sha}.trx"
+  ls -lh "out/${PREFIX}_YK-L1_${sha}.trx"
 }
 
 ensure_image
