@@ -12,7 +12,7 @@ RUN sed -i 's|archive.ubuntu.com|mirrors.ustc.edu.cn|g; s|security.ubuntu.com|mi
     gcc g++ gdb binutils build-essential make bison flex autoconf automake patch gawk \
     bzip2 gettext pkg-config libtool libtool-bin libltdl-dev zlib1g-dev libgmp3-dev libmpfr-dev libmpc-dev \
     libreadline-dev libncurses5-dev curl git gperf texinfo python-docutils mc autopoint \
-    unzip p7zip-full ca-certificates file rsync help2man \
+    unzip p7zip-full ca-certificates file rsync help2man sudo kmod bc wget \
  && apt-get clean \
  && rm -rf /var/lib/apt/lists/*
 
