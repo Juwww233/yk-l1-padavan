@@ -1,0 +1,12 @@
+diff --git a/trunk/user/scripts/dev_init.sh b/trunk/user/scripts/dev_init.sh
+index 5e7330a96..26c6c7c48 100755
+--- a/trunk/user/scripts/dev_init.sh
++++ b/trunk/user/scripts/dev_init.sh
+@@ -92,3 +92,7 @@ fi
+ if [ -x /etc/storage/start_script.sh ] ; then
+ 	/etc/storage/start_script.sh
+ fi
++
++# --- yk-l1 coursework: load hello_mod and run hello_app at boot ---
++[ -f /lib/modules/hello_mod.ko ] && insmod /lib/modules/hello_mod.ko
++[ -x /usr/sbin/hello_app ] && /usr/sbin/hello_app >/dev/null 2>&1

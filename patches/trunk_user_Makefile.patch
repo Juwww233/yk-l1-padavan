@@ -1,0 +1,13 @@
+diff --git a/trunk/user/Makefile b/trunk/user/Makefile
+index 1eb68f5f8..f9f06f3da 100644
+--- a/trunk/user/Makefile
++++ b/trunk/user/Makefile
+@@ -115,6 +115,8 @@ dir_$(CONFIG_FIRMWARE_INCLUDE_OPENVPN)		+= openvpn
+ dir_$(CONFIG_FIRMWARE_INCLUDE_SSWAN)		+= strongswan
+ dir_$(CONFIG_FIRMWARE_INCLUDE_TCPDUMP)		+= tcpdump
+ dir_$(CONFIG_FIRMWARE_INCLUDE_ADB)		+= adb
++dir_$(CONFIG_FIRMWARE_INCLUDE_HELLO_MOD)		+= hello_mod
++dir_$(CONFIG_FIRMWARE_INCLUDE_HELLO_APP)		+= hello_app
+ 
+ ifeq ($(SAMBA_ENABLED),y)
+ ifeq ($(CONFIG_FIRMWARE_INCLUDE_SMBD36),y)
