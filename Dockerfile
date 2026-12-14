@@ -10,7 +10,7 @@ RUN sed -i 's|archive.ubuntu.com|mirrors.ustc.edu.cn|g; s|security.ubuntu.com|mi
  && apt-get update \
  && apt-get install -y --no-install-recommends \
     gcc g++ gdb binutils build-essential make bison flex autoconf automake patch gawk \
-    bzip2 gettext pkg-config libtool zlib1g-dev libgmp3-dev libmpfr-dev libmpc-dev \
+    bzip2 gettext pkg-config libtool libtool-bin zlib1g-dev libgmp3-dev libmpfr-dev libmpc-dev \
     libreadline-dev libncurses5-dev curl git gperf texinfo python-docutils mc autopoint \
     unzip p7zip-full ca-certificates file rsync help2man \
  && apt-get clean \
