@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1658" viewBox="0 0 1400 1658" font-family="'Hiragino Sans GB','PingFang SC','Microsoft YaHei','Noto Sans CJK SC','WenQuanYi Micro Hei',sans-serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#404040"/></marker></defs>
+<rect width="1400" height="1658" fill="#ffffff"/>
+<text x="40" y="44" font-size="26" fill="#1f1f1f">Linux 3.4 进程调度主流程（kernel/sched/core.c）</text>
+<text x="40" y="76" font-size="15" fill="#595959">【流程 N】【时机 A/B/C】与注释版 core.c 中的标记一一对应</text>
+<rect x="28" y="104" width="314" height="484" rx="12" fill="none" stroke="#548235" stroke-width="2"/>
+<text x="40" y="124" font-size="15" fill="#375623">调度时机：三条路径都走到 schedule()</text>
+<line x1="330" y1="211" x2="378" y2="211" stroke="#404040" stroke-width="2"/>
+<line x1="378" y1="211" x2="378" y2="151" stroke="#404040" stroke-width="2"/>
+<line x1="378" y1="151" x2="400" y2="151" stroke="#404040" stroke-width="2" marker-end="url(#arr)"/>
+<line x1="330" y1="382" x2="378" y2="382" stroke="#404040" stroke-width="2"/>
+<line x1="378" y1="382" x2="378" y2="151" stroke="#404040" stroke-width="2"/>
+<line x1="378" y1="151" x2="400" y2="151" stroke="#404040" stroke-width="2" marker-end="url(#arr)"/>
+<line x1="330" y1="531" x2="378" y2="531" stroke="#404040" stroke-width="2"/>
+<line x1="378" y1="531" x2="378" y2="151" stroke="#404040" stroke-width="2"/>
+<line x1="378" y1="151" x2="400" y2="151" stroke="#404040" stroke-width="2" marker-end="url(#arr)"/>
+<line x1="640" y1="198" x2="640" y2="232" stroke="#404040" stroke-width="2" marker-end="url(#arr)"/>
+<line x1="640" y1="348" x2="640" y2="382" stroke="#404040" stroke-width="2" marker-end="url(#arr)"/>
+<line x1="640" y1="606" x2="640" y2="640" stroke="#404040" stroke-width="2" marker-end="url(#arr)"/>
+<line x1="640" y1="756" x2="640" y2="790" stroke="#404040" stroke-width="2" marker-end="url(#arr)"/>
+<line x1="640" y1="840" x2="640" y2="874" stroke="#404040" stroke-width="2" marker-end="url(#arr)"/>
+<line x1="640" y1="1120" x2="640" y2="1154" stroke="#404040" stroke-width="2" marker-end="url(#arr)"/>
+<line x1="640" y1="1248" x2="640" y2="1282" stroke="#404040" stroke-width="2" marker-end="url(#arr)"/>
+<line x1="640" y1="1354" x2="640" y2="1388" stroke="#404040" stroke-width="2" marker-end="url(#arr)"/>
+<line x1="640" y1="478" x2="640" y2="512" stroke="#404040" stroke-width="2" marker-end="url(#arr)"/>
+<line x1="880" y1="430" x2="932" y2="430" stroke="#404040" stroke-width="2"/>
+<line x1="932" y1="430" x2="932" y2="423" stroke="#404040" stroke-width="2"/>
+<line x1="932" y1="423" x2="950" y2="423" stroke="#404040" stroke-width="2" marker-end="url(#arr)"/>
+<line x1="880" y1="430" x2="932" y2="430" stroke="#404040" stroke-width="2"/>
+<line x1="932" y1="430" x2="932" y2="535" stroke="#404040" stroke-width="2"/>
+<line x1="932" y1="535" x2="950" y2="535" stroke="#404040" stroke-width="2" marker-end="url(#arr)"/>
+<line x1="1360" y1="423" x2="1386" y2="423" stroke="#404040" stroke-width="2"/>
+<line x1="1386" y1="423" x2="1386" y2="555" stroke="#404040" stroke-width="2"/>
+<line x1="1386" y1="555" x2="880" y2="555" stroke="#404040" stroke-width="2" marker-end="url(#arr)"/>
+<line x1="1155" y1="582" x2="1155" y2="565" stroke="#404040" stroke-width="2"/>
+<line x1="1155" y1="565" x2="880" y2="565" stroke="#404040" stroke-width="2" marker-end="url(#arr)"/>
+<line x1="640" y1="948" x2="640" y2="982" stroke="#404040" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="646" y="955" width="21.0" height="19" fill="#ffffff"/>
+<text x="650" y="968.05" font-size="13" fill="#595959">是</text>
+<line x1="880" y1="911" x2="932" y2="911" stroke="#404040" stroke-width="2"/>
+<line x1="932" y1="911" x2="932" y2="904" stroke="#404040" stroke-width="2"/>
+<line x1="932" y1="904" x2="950" y2="904" stroke="#404040" stroke-width="2" marker-end="url(#arr)"/>
+<line x1="1155" y1="940" x2="1155" y2="1318" stroke="#404040" stroke-width="2"/>
+<line x1="1155" y1="1318" x2="880" y2="1318" stroke="#404040" stroke-width="2" marker-end="url(#arr)"/>
+<line x1="640" y1="1462" x2="640" y2="1496" stroke="#404040" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="646" y="1469" width="21.0" height="19" fill="#ffffff"/>
+<text x="650" y="1482.05" font-size="13" fill="#595959">否</text>
+<line x1="400" y1="1425" x2="356" y2="1425" stroke="#404040" stroke-width="2"/>
+<line x1="356" y1="1425" x2="356" y2="290" stroke="#404040" stroke-width="2"/>
+<line x1="356" y1="290" x2="400" y2="290" stroke="#404040" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="260" y="847" width="86.0" height="19" fill="#ffffff"/>
+<text x="264" y="860.05" font-size="13" fill="#595959">是：再来一轮</text>
+<rect x="646" y="485" width="140.0" height="19" fill="#ffffff"/>
+<text x="650" y="498.05" font-size="13" fill="#595959">否（运行中 / 被抢占）</text>
+<rect x="40" y="142" width="290" height="138" rx="10" fill="#e2efda" stroke="#548235" stroke-width="2"/>
+<text x="185" y="168.75" font-size="15" fill="#1f4e79" text-anchor="middle">【时机 A】时钟 tick</text>
+<text x="185" y="190.75" font-size="15" fill="#1f1f1f" text-anchor="middle">scheduler_tick()</text>
+<text x="185" y="212.75" font-size="15" fill="#1f1f1f" text-anchor="middle">→ task_tick_fair()</text>
+<text x="185" y="234.75" font-size="15" fill="#1f1f1f" text-anchor="middle">→ resched_task(curr)</text>
+<text x="185" y="256.75" font-size="15" fill="#1f1f1f" text-anchor="middle">置 TIF_NEED_RESCHED</text>
+<rect x="40" y="302" width="290" height="160" rx="10" fill="#e2efda" stroke="#548235" stroke-width="2"/>
+<text x="185" y="328.75" font-size="15" fill="#1f4e79" text-anchor="middle">【时机 B】唤醒</text>
+<text x="185" y="350.75" font-size="15" fill="#1f1f1f" text-anchor="middle">try_to_wake_up()</text>
+<text x="185" y="372.75" font-size="15" fill="#1f1f1f" text-anchor="middle">→ ttwu_queue()</text>
+<text x="185" y="394.75" font-size="15" fill="#1f1f1f" text-anchor="middle">→ activate_task 入队</text>
+<text x="185" y="416.75" font-size="15" fill="#1f1f1f" text-anchor="middle">→ check_preempt_curr</text>
+<text x="185" y="438.75" font-size="15" fill="#1f1f1f" text-anchor="middle">→ resched_task</text>
+<rect x="40" y="484" width="290" height="94" rx="10" fill="#e2efda" stroke="#548235" stroke-width="2"/>
+<text x="185" y="510.75" font-size="15" fill="#1f4e79" text-anchor="middle">【时机 C】主动睡眠</text>
+<text x="185" y="532.75" font-size="15" fill="#1f1f1f" text-anchor="middle">state = TASK_INTERRUPTIBLE</text>
+<text x="185" y="554.75" font-size="15" fill="#1f1f1f" text-anchor="middle">→ schedule()</text>
+<rect x="400" y="104" width="480" height="94" rx="10" fill="#ffffff" stroke="#2f5597" stroke-width="2"/>
+<text x="640" y="130.75" font-size="15" fill="#1f4e79" text-anchor="middle">【流程 1】schedule()</text>
+<text x="640" y="152.75" font-size="15" fill="#1f1f1f" text-anchor="middle">sched_submit_work()：刷 IO plug</text>
+<text x="640" y="174.75" font-size="15" fill="#1f1f1f" text-anchor="middle">→ __schedule()</text>
+<rect x="400" y="232" width="480" height="116" rx="10" fill="#ffffff" stroke="#2f5597" stroke-width="2"/>
+<text x="640" y="258.75" font-size="15" fill="#1f4e79" text-anchor="middle">【流程 2】__schedule() 进入</text>
+<text x="640" y="280.75" font-size="15" fill="#1f1f1f" text-anchor="middle">preempt_disable()；rq = cpu_rq(cpu)</text>
+<text x="640" y="302.75" font-size="15" fill="#1f1f1f" text-anchor="middle">prev = rq-&gt;curr；schedule_debug()</text>
+<text x="640" y="324.75" font-size="15" fill="#1f1f1f" text-anchor="middle">raw_spin_lock_irq(&amp;rq-&gt;lock)</text>
+<polygon points="640,382 880,430 640,478 400,430" fill="#fff2cc" stroke="#bf9000" stroke-width="2"/>
+<text x="640" y="420.75" font-size="15" fill="#1f1f1f" text-anchor="middle">prev-&gt;state != RUNNING</text>
+<text x="640" y="442.75" font-size="15" fill="#1f1f1f" text-anchor="middle">且不是被抢占？</text>
+<rect x="400" y="512" width="480" height="94" rx="10" fill="#ffffff" stroke="#2f5597" stroke-width="2"/>
+<text x="640" y="538.75" font-size="15" fill="#1f4e79" text-anchor="middle">【流程 4】本队列空 → idle_balance()</text>
+<text x="640" y="560.75" font-size="15" fill="#1f1f1f" text-anchor="middle">put_prev_task(rq, prev)</text>
+<text x="640" y="582.75" font-size="15" fill="#1f1f1f" text-anchor="middle">结算 prev 运行时间并让出</text>
+<rect x="400" y="640" width="480" height="116" rx="10" fill="#ffffff" stroke="#2f5597" stroke-width="2"/>
+<text x="640" y="666.75" font-size="15" fill="#1f4e79" text-anchor="middle">【流程 5】pick_next_task(rq)</text>
+<text x="640" y="688.75" font-size="15" fill="#1f1f1f" text-anchor="middle">全是 fair 类 → 直接 pick_next_task_fair</text>
+<text x="640" y="710.75" font-size="15" fill="#1f4e79" text-anchor="middle">否则按 rt → fair → idle 遍历</text>
+<text x="640" y="732.75" font-size="15" fill="#1f1f1f" text-anchor="middle">CFS 选 vruntime 最小者</text>
+<rect x="400" y="790" width="480" height="50" rx="10" fill="#ffffff" stroke="#2f5597" stroke-width="2"/>
+<text x="640" y="816.75" font-size="15" fill="#1f4e79" text-anchor="middle">【流程 6】clear_tsk_need_resched(prev)</text>
+<polygon points="640,874 880,911 640,948 400,911" fill="#fff2cc" stroke="#bf9000" stroke-width="2"/>
+<text x="640" y="912.75" font-size="15" fill="#1f1f1f" text-anchor="middle">prev != next ?</text>
+<rect x="400" y="982" width="480" height="138" rx="10" fill="#ffffff" stroke="#2f5597" stroke-width="2"/>
+<text x="640" y="1008.75" font-size="15" fill="#1f4e79" text-anchor="middle">【流程 7】context_switch(rq, prev, next)</text>
+<text x="640" y="1030.75" font-size="15" fill="#1f1f1f" text-anchor="middle">prepare_task_switch()</text>
+<text x="640" y="1052.75" font-size="15" fill="#1f1f1f" text-anchor="middle">switch_mm：切换地址空间（内核线程借 active_mm）</text>
+<text x="640" y="1074.75" font-size="15" fill="#1f1f1f" text-anchor="middle">switch_to：切换寄存器与栈</text>
+<text x="640" y="1096.75" font-size="15" fill="#1f1f1f" text-anchor="middle">→ 返回时已运行在 next 的栈上</text>
+<rect x="400" y="1154" width="480" height="94" rx="10" fill="#ffffff" stroke="#2f5597" stroke-width="2"/>
+<text x="640" y="1180.75" font-size="15" fill="#1f4e79" text-anchor="middle">【流程 8】finish_task_switch(prev)</text>
+<text x="640" y="1202.75" font-size="15" fill="#1f1f1f" text-anchor="middle">释放 rq-&gt;lock；mmdrop(prev_mm)</text>
+<text x="640" y="1224.75" font-size="15" fill="#1f1f1f" text-anchor="middle">prev 若 TASK_DEAD → put_task_struct</text>
+<rect x="400" y="1282" width="480" height="72" rx="10" fill="#ffffff" stroke="#2f5597" stroke-width="2"/>
+<text x="640" y="1308.75" font-size="15" fill="#1f4e79" text-anchor="middle">【流程 9】post_schedule()</text>
+<text x="640" y="1330.75" font-size="15" fill="#1f1f1f" text-anchor="middle">重新开启抢占</text>
+<polygon points="640,1388 880,1425 640,1462 400,1425" fill="#fff2cc" stroke="#bf9000" stroke-width="2"/>
+<text x="640" y="1426.75" font-size="15" fill="#1f1f1f" text-anchor="middle">need_resched() ?</text>
+<rect x="400" y="1496" width="480" height="72" rx="10" fill="#ffffff" stroke="#2f5597" stroke-width="2"/>
+<text x="640" y="1522.75" font-size="15" fill="#1f1f1f" text-anchor="middle">返回：继续运行 next</text>
+<text x="640" y="1544.75" font-size="15" fill="#1f1f1f" text-anchor="middle">（被切走的 prev 留在队列里等下次）</text>
+<rect x="950" y="376" width="410" height="94" rx="8" fill="#f2f2f2" stroke="#7f7f7f" stroke-width="2"/>
+<text x="1155" y="402.75" font-size="15" fill="#1f4e79" text-anchor="middle">是 · 有待处理信号</text>
+<text x="1155" y="424.75" font-size="15" fill="#1f1f1f" text-anchor="middle">prev-&gt;state = TASK_RUNNING</text>
+<text x="1155" y="446.75" font-size="15" fill="#1f1f1f" text-anchor="middle">（不睡眠，继续往下）</text>
+<rect x="950" y="488" width="410" height="94" rx="8" fill="#f2f2f2" stroke="#7f7f7f" stroke-width="2"/>
+<text x="1155" y="514.75" font-size="15" fill="#1f4e79" text-anchor="middle">是 · 无信号</text>
+<text x="1155" y="536.75" font-size="15" fill="#1f1f1f" text-anchor="middle">deactivate_task 出队，on_rq = 0</text>
+<text x="1155" y="558.75" font-size="15" fill="#1f4e79" text-anchor="middle">【流程 3】这就是睡眠</text>
+<rect x="950" y="868" width="410" height="72" rx="8" fill="#f2f2f2" stroke="#7f7f7f" stroke-width="2"/>
+<text x="1155" y="894.75" font-size="15" fill="#1f4e79" text-anchor="middle">否：没人比 prev 更该跑</text>
+<text x="1155" y="916.75" font-size="15" fill="#1f1f1f" text-anchor="middle">unlock rq-&gt;lock</text>
+<text x="40" y="1626" font-size="13" fill="#595959">白框：主线节点　黄菱形：判断　灰框：分支动作　绿框：调度时机（触发 schedule 的三条路径）</text>
+</svg>

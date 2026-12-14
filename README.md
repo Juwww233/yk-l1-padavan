@@ -15,7 +15,7 @@ yk-l1-padavan/
 ├── config/additions.config   追加到 trunk/.config 的配置项
 ├── out/                  固件与日志（不进仓库）
 ├── materials/            作业文档与刷机材料（breed、官改固件、刷机教程）
-├── docs/                 计划书、进度表（docs/进度.md 每次推进后更新）
+├── docs/                 计划书、进度表、测试清单、阶段 5 注释与流程图
 └── firmware/             里程碑固件归档（基线、验收版；中间迭代版本不进）
 ```
 
@@ -26,6 +26,7 @@ yk-l1-padavan/
 - `docs/软件设计III_流程计划书.md`：分工、阶段计划、交接规范、测试清单、刷机速查（Markdown，直接编辑）
 - `docs/进度.md`：阶段状态、待办、里程碑、固件版本记录——**每次推进后更新**
 - `docs/上板测试清单.md`：阶段 2 / 阶段 4 的逐条测试项与记录表
+- `docs/阶段5-源码注释/`：注释版 `kernel/sched/core.c`、调度流程图（svg/png）、讲解要点
 - `materials/软件设计III-2026.docx`：作业要求与实验指导
 - `materials/刷机材料/`：Breed 引导、官改 root 固件、刷 Breed 教程
 
