@@ -72,6 +72,8 @@ do_firmware() {
   ls -lh "out/${PREFIX}_YK-L1_${sha}.trx"
 }
 
+trap 'rm -rf out/.tmp-* 2>/dev/null' EXIT   # 失败时也清理临时目录
+
 ensure_image
 ensure_volume
 
