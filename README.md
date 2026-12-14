@@ -13,10 +13,19 @@ yk-l1-padavan/
 ├── overlay/              新增/覆盖的源码文件（自定义软件包放这里）
 ├── patches/              对上游已有文件的修改（git diff 生成）
 ├── config/additions.config   追加到 trunk/.config 的配置项
-└── out/                  固件与日志（不进仓库）
+├── out/                  固件与日志（不进仓库）
+├── materials/            作业文档与刷机材料（breed、官改固件、刷机教程）
+└── docs/                 计划书、进度表（docs/进度.md 每次推进后更新）
 ```
 
 上游 padavan-ng 源码不进本仓库，由 `setup.sh` 按 `upstream.conf` 中的 commit 拉取，放在 Docker 命名卷 `padavan-src` 里。
+
+## 文档与材料
+
+- `docs/软件设计III_流程计划书.docx` / `.pdf`：分工、阶段计划、交接规范、测试清单、刷机速查
+- `docs/进度.md`：阶段状态、待办、里程碑、固件版本记录——**每次推进后更新**
+- `materials/软件设计III-2026.docx`：作业要求与实验指导
+- `materials/刷机材料/`：Breed 引导、官改 root 固件、刷 Breed 教程
 
 ## 首次使用（两人相同）
 
@@ -44,7 +53,7 @@ GitHub clone/push 慢时走代理（按本机代理端口修改）：
 
 ## 上板交接
 
-- 刷机材料（breed、官改固件、刷机教程）见作业资料包 `Z.7z`，刷机步骤见《流程计划书》附录 C。
+- 刷机材料（breed、官改固件、刷机教程）在仓库 `materials/刷机材料/`，刷机步骤见《流程计划书》附录 C。
 - 先刷基线固件（`config/additions.config` 全部注释、无 overlay 时的构建）确认链路，再刷自定义固件。
 - 上板后按《流程计划书》第六章的测试清单逐条验证，失败时本地诊断并修复，修复 push 后重编再刷。
 
