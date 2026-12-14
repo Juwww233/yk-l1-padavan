@@ -15,14 +15,15 @@ yk-l1-padavan/
 ├── config/additions.config   追加到 trunk/.config 的配置项
 ├── out/                  固件与日志（不进仓库）
 ├── materials/            作业文档与刷机材料（breed、官改固件、刷机教程）
-└── docs/                 计划书、进度表（docs/进度.md 每次推进后更新）
+├── docs/                 计划书、进度表（docs/进度.md 每次推进后更新）
+└── firmware/             里程碑固件归档（基线、验收版；中间迭代版本不进）
 ```
 
 上游 padavan-ng 源码不进本仓库，由 `setup.sh` 按 `upstream.conf` 中的 commit 拉取，放在 Docker 命名卷 `padavan-src` 里。
 
 ## 文档与材料
 
-- `docs/软件设计III_流程计划书.docx` / `.pdf`：分工、阶段计划、交接规范、测试清单、刷机速查
+- `docs/软件设计III_流程计划书.md`：分工、阶段计划、交接规范、测试清单、刷机速查（Markdown，直接编辑）
 - `docs/进度.md`：阶段状态、待办、里程碑、固件版本记录——**每次推进后更新**
 - `materials/软件设计III-2026.docx`：作业要求与实验指导
 - `materials/刷机材料/`：Breed 引导、官改 root 固件、刷 Breed 教程
@@ -47,18 +48,20 @@ GitHub clone/push 慢时走代理（按本机代理端口修改）：
 2. 改代码：新文件放 `overlay/`，改上游文件用 `patches/`，开关放 `config/additions.config`。
 3. 重编固件：`./build.sh firmware`（约 20 分钟）；打不含自定义代码的基线固件用 `NAME=baseline ./build.sh firmware`。
 4. 产物：`out/custom_YK-L1_<commit>.trx`（或 `baseline_...`），日志 `out/build-<commit>.log`。
-5. **先 `git push`，再把固件发给对方**，这样对方拿到的 trx 一定能在仓库里找到对应源码。
+5. **先 `git push`，再发固件**，这样对方拿到的 trx 一定能在仓库里找到对应源码。
+6. 里程碑固件（基线、验收版）复制到 `firmware/` 连同 `sha256.txt` 一起提交；中间迭代版本留在 `out/` 另传。
 
 只改了 `overlay/`、`patches/`、`config/` 时不需要重编工具链；`./build.sh toolchain` 只在首次或工具链损坏时需要。
 
 ## 上板交接
 
 - 刷机材料（breed、官改固件、刷机教程）在仓库 `materials/刷机材料/`，刷机步骤见《流程计划书》附录 C。
+- 基线固件在仓库 `firmware/`，clone 即得，不必另传。
 - 先刷基线固件（`config/additions.config` 全部注释、无 overlay 时的构建）确认链路，再刷自定义固件。
 - 上板后按《流程计划书》第六章的测试清单逐条验证，失败时本地诊断并修复，修复 push 后重编再刷。
 
 ## 规则
 
 - 提交的固件必须是**板上测过**的那个 commit 构建出来的；提交前用 `git log` 对照固件文件名里的 commit。
-- 不要提交 `padavan-ng/`、`out/`、`.trx`、日志。
+- 不要提交 `padavan-ng/`、`out/` 和日志；只有里程碑固件放 `firmware/`。
 - 每轮只改一个变量，commit 信息写清改了什么、对应板上什么现象。

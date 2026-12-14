@@ -7,7 +7,7 @@
 | `刷机材料/YKL1_2.1.0613.8617_root_telnet.bin` | 官改固件，自带 root 和 telnet，用于解锁 Bootloader 前的过渡 | 成员 B |
 | `刷机材料/刷BREED.docx` | 刷 Breed 教程（Windows 截图版；Ubuntu 上 telnet 命令相同，浏览器步骤一致） | 成员 B |
 
-刷机步骤摘要见 `docs/软件设计III_流程计划书.docx` 附录 C；上板后的测试清单见其第六章。
+刷机步骤摘要见 `docs/软件设计III_流程计划书.md` 附录 C；上板后的测试清单见其第六章。
 
 ## 未纳入仓库的原始文件
 
