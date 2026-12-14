@@ -17,10 +17,18 @@ in_container() {
   docker run --rm -v "$VOLUME:/work" -v "$PWD":/repo:ro "$IMAGE" "$@"
 }
 
+dockerfile_hash() {
+  if command -v sha256sum >/dev/null 2>&1; then sha256sum Dockerfile; else shasum -a 256 Dockerfile; fi | cut -c1-16
+}
+
+# Dockerfile 内容变化时自动重建镜像（哈希写在镜像标签里）
 ensure_image() {
-  if ! docker image inspect "$IMAGE" >/dev/null 2>&1; then
+  local want have
+  want="$(dockerfile_hash)"
+  have="$(docker image inspect --format '{{ index .Config.Labels "yk1l.dockerfile" }}' "$IMAGE" 2>/dev/null || true)"
+  if [ "$want" != "$have" ]; then
     echo ">>> 构建编译镜像 ${IMAGE}（基于 ${BASE_IMAGE}）"
-    docker build --build-arg BASE_IMAGE="$BASE_IMAGE" -t "$IMAGE" .
+    docker build --build-arg BASE_IMAGE="$BASE_IMAGE" --label "yk1l.dockerfile=$want" -t "$IMAGE" .
   fi
 }
 
