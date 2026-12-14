@@ -4,3 +4,6 @@ out/
 *.trx
 *.log
 .DS_Store
+# 例外：里程碑固件归档在 firmware/（见 firmware/README.md）
+!firmware/
+!firmware/**
