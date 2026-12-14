@@ -1,0 +1,6 @@
+# 上游源码与编译产物都在 Docker 卷里，不进仓库
+padavan-ng/
+out/
+*.trx
+*.log
+.DS_Store
